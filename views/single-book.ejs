@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Details</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-inner">
+            <div class="brand">Book<span>Library</span></div>
+            <div class="nav-links">
+                <a href="/">Dashboard</a>
+                <a href="/add-book">Add Book</a>
+                <a href="/view-book">View Books</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="details-page">
+        <div class="details-card">
+            <div class="book-icon large"></div>
+            <p class="eyebrow">Book Details</p>
+            <h1><%= book.title %></h1>
+            <div class="details-row">
+                <strong>Category</strong>
+                <span>
+                    <% if(book.category === 'programming'){ %>Programming<% } %>
+                    <% if(book.category === 'novel'){ %>Novel<% } %>
+                    <% if(book.category === 'motivation'){ %>Motivation<% } %>
+                </span>
+            </div>
+            <div class="details-row">
+                <strong>Status</strong>
+                <span><%= book.isRead ? 'Read Completed' : 'Pending Reading' %></span>
+            </div>
+            <div class="details-actions">
+                <a href="/edit-book/<%= book.id %>" class="btn soft">Edit Book</a>
+                <a href="/view-book" class="btn dark">Back</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

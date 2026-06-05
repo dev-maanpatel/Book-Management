@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Library Dashboard</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-inner">
+            <div class="brand">Book<span>Library</span></div>
+            <div class="nav-links">
+                <a href="/add-book">Add Book</a>
+                <a href="/view-book">View Books</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container dashboard-layout">
+        <section class="hero-panel">
+            <p class="eyebrow">Personal Reading Manager</p>
+            <h1>Manage your book library in one clean dashboard.</h1>
+            <p>Add books, organize categories, view details, edit records and delete books when needed.</p>
+            <div class="hero-actions">
+                <a href="/add-book" class="btn primary">+ Add New Book</a>
+                <a href="/view-book" class="btn dark">View Books</a>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <span>Total Books</span>
+                <strong><%= totalBooks %></strong>
+            </div>
+            <div class="stat-card">
+                <span>Read Books</span>
+                <strong><%= readBooks %></strong>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

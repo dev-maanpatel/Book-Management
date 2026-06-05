@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Book</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="nav-inner">
+            <div class="brand">Book<span>Library</span></div>
+            <div class="nav-links">
+                <a href="/">Dashboard</a>
+                <a href="/view-book">View Books</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="form-page">
+        <div class="form-card">
+            <h1>Edit Book</h1>
+            <p>Update book title and category.</p>
+            <form action="/update-book/<%= book.id %>" method="POST">
+                <div class="form-group">
+                    <label>Book Title</label>
+                    <input type="text" name="bookname" value="<%= book.title %>" required>
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select name="category" required>
+                        <option value="programming" <%= book.category === 'programming' ? 'selected' : '' %>>Programming</option>
+                        <option value="novel" <%= book.category === 'novel' ? 'selected' : '' %>>Novel</option>
+                        <option value="motivation" <%= book.category === 'motivation' ? 'selected' : '' %>>Motivation</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn primary full">Update Book</button>
+            </form>
+        </div>
+    </main>
+</body>
+</html>
